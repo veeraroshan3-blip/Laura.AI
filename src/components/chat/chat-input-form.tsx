@@ -52,7 +52,6 @@ export default function ChatInputForm() {
     };
 
     recognition.onerror = (event: any) => {
-      console.error('Speech recognition error', event.error);
       let errorMessage = 'An unknown speech recognition error occurred.';
       if (event.error === 'network') {
         errorMessage = 'Network error. Please check your internet connection.';
