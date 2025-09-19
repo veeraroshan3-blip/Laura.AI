@@ -20,6 +20,7 @@ import {
   handleImageGeneration,
   handleQuery,
   handleSummarize,
+  handleTranslation,
   textToSpeech,
 } from '@/lib/actions';
 import { fileToDataURL } from '@/lib/file-utils';
@@ -45,6 +46,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     isOpen: false,
     imageDataUrl: null as string | null,
   });
+  const [targetLanguage, setTargetLanguage] = useState<string | null>(null);
   const { toast } = useToast();
 
   const saveToLocalStorage = (
@@ -163,6 +165,11 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         if (fileData) {
             originalUserImage = fileData;
         }
+      }
+
+      // Handle translation if a target language is set
+      if (aiResponseText && targetLanguage) {
+        aiResponseText = await handleTranslation({ text: aiResponseText, targetLanguage });
       }
 
       const aiMessageId = `msg_${Date.now() + 1}`;
@@ -309,6 +316,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     currentChatId,
     isTyping,
     editModalState,
+    targetLanguage,
     startNewChat,
     loadChat,
     sendMessage,
@@ -317,7 +325,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     searchHistory,
     setEditModalState,
     handleImageEdit,
-    playTextToSpeech
+    playTextToSpeech,
+    setTargetLanguage,
   };
 
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;

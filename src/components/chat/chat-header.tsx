@@ -1,7 +1,8 @@
 'use client';
 
 import { Button } from '@/components/ui/button';
-import { Languages, Menu, Settings } from 'lucide-react';
+import { Menu, Settings } from 'lucide-react';
+import LanguageSelector from './language-selector';
 
 interface ChatHeaderProps {
   onHistoryToggle: () => void;
@@ -28,14 +29,7 @@ export default function ChatHeader({
       </div>
 
       <div className="flex items-center gap-2">
-        <Button
-          variant="ghost"
-          size="icon"
-          className="h-12 w-12"
-        >
-          <Languages className="h-8 w-8" />
-          <span className="sr-only">Language Translation</span>
-        </Button>
+        <LanguageSelector />
         <Button
           variant="ghost"
           size="icon"

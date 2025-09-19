@@ -33,6 +33,7 @@ export interface ChatState {
     isOpen: boolean;
     imageDataUrl: string | null;
   };
+  targetLanguage: string | null;
 }
 
 export interface ChatActions {
@@ -45,6 +46,7 @@ export interface ChatActions {
   setEditModalState: (state: { isOpen: boolean; imageDataUrl: string | null }) => void;
   handleImageEdit: (prompt: string) => Promise<void>;
   playTextToSpeech: (text: string) => Promise<void>;
+  setTargetLanguage: (language: string | null) => void;
 }
 
 export interface ChatContextType extends ChatState, ChatActions {}

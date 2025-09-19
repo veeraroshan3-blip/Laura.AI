@@ -14,6 +14,10 @@ import {
   AnalyzeAndAnswerImageInput,
 } from '@/ai/flows/analyze-and-answer-image';
 import { editImage as editImageFlow, EditImageInput } from '@/ai/flows/edit-image';
+import {
+  translateText,
+  TranslateTextInput,
+} from '@/ai/flows/translate-text';
 
 // A simple text-only generation flow using the base model
 import { ai } from '@/ai/genkit';
@@ -84,4 +88,9 @@ export async function editImage(input: EditImageInput): Promise<string> {
 export async function textToSpeech(text: string): Promise<string> {
     const { media } = await textToSpeechFlow(text);
     return media;
+}
+
+export async function handleTranslation(input: TranslateTextInput): Promise<string> {
+  const { translatedText } = await translateText(input);
+  return translatedText;
 }
