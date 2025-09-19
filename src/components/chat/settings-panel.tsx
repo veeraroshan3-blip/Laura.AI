@@ -5,6 +5,8 @@ import { Button } from '@/components/ui/button';
 import {
   Sheet,
   SheetContent,
+  SheetHeader,
+  SheetTitle,
 } from '@/components/ui/sheet';
 import { Trash2 } from 'lucide-react';
 import {
@@ -18,6 +20,7 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 
 interface SettingsPanelProps {
   isSheet?: boolean;
@@ -77,6 +80,11 @@ export default function SettingsPanel({
     return (
       <Sheet open={isOpen} onOpenChange={onOpenChange}>
         <SheetContent side="right" className="p-0 w-72 sm:w-80 bg-black/40 backdrop-blur-lg border-l-white/20">
+          <SheetHeader>
+              <SheetTitle>
+                <VisuallyHidden>Settings</VisuallyHidden>
+              </SheetTitle>
+          </SheetHeader>
           <SettingsContent />
         </SheetContent>
       </Sheet>

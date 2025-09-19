@@ -14,6 +14,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import type { AllConversations } from '@/lib/types';
+import { VisuallyHidden } from '@radix-ui/react-visually-hidden';
 
 interface HistorySidebarProps {
   isSheet?: boolean;
@@ -93,6 +94,11 @@ export default function HistorySidebar({
     return (
       <Sheet open={isOpen} onOpenChange={onOpenChange}>
         <SheetContent side="left" className="p-0 w-72 sm:w-80 bg-black/40 backdrop-blur-lg border-r-white/20">
+          <SheetHeader>
+            <SheetTitle>
+              <VisuallyHidden>Chat History</VisuallyHidden>
+            </SheetTitle>
+          </SheetHeader>
           <HistoryContent />
         </SheetContent>
       </Sheet>
