@@ -35,7 +35,7 @@ const textGenerationFlow = ai.defineFlow(
       prompt,
       model: 'googleai/gemini-2.5-flash',
     });
-    return llmResponse.text();
+    return llmResponse.text;
   }
 );
 
