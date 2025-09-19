@@ -46,7 +46,8 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     isOpen: false,
     imageDataUrl: null as string | null,
   });
-  const [targetLanguage, setTargetLanguage] = useState<string | null>(null);
+  const [sourceLanguage, setSourceLanguage] = useState<string>('English');
+  const [targetLanguage, setTargetLanguage] = useState<string>('Telugu');
   const { toast } = useToast();
 
   const saveToLocalStorage = (
@@ -165,11 +166,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         if (fileData) {
             originalUserImage = fileData;
         }
-      }
-
-      // Handle translation if a target language is set
-      if (aiResponseText && targetLanguage) {
-        aiResponseText = await handleTranslation({ text: aiResponseText, targetLanguage });
       }
 
       const aiMessageId = `msg_${Date.now() + 1}`;
@@ -310,12 +306,55 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const translateMessage = async (messageId: string, text: string) => {
+    if (!currentChatId) return;
+
+    try {
+      const translatedText = await handleTranslation({
+        text,
+        targetLanguage,
+      });
+
+      setAllConversations(prev => {
+        const updatedConversations = { ...prev };
+        const conversation = updatedConversations[currentChatId];
+        if (!conversation) return prev;
+
+        const messageIndex = conversation.findIndex(m => m.id === messageId);
+        if (messageIndex === -1) return prev;
+
+        const updatedMessage = {
+          ...conversation[messageIndex],
+          content: {
+            ...conversation[messageIndex].content,
+            text: translatedText,
+          },
+        };
+
+        const newConversation = [...conversation];
+        newConversation[messageIndex] = updatedMessage;
+        updatedConversations[currentChatId] = newConversation;
+
+        saveToLocalStorage(updatedConversations, currentChatId);
+        return updatedConversations;
+      });
+    } catch (error) {
+      console.error('Failed to translate message:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Translation Failed',
+        description: 'Could not translate the message.',
+      });
+    }
+  };
+
 
   const value: ChatContextType = {
     allConversations,
     currentChatId,
     isTyping,
     editModalState,
+    sourceLanguage,
     targetLanguage,
     startNewChat,
     loadChat,
@@ -326,7 +365,9 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setEditModalState,
     handleImageEdit,
     playTextToSpeech,
+    setSourceLanguage,
     setTargetLanguage,
+    translateMessage,
   };
 
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;

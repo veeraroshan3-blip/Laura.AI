@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useChat } from '@/hooks/use-chat';
 import type { Message } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { Sparkles, Volume2, Wand2 } from 'lucide-react';
+import { Languages, Sparkles, Volume2, Wand2 } from 'lucide-react';
 import { memo } from 'react';
 
 interface MessageBubbleProps {
@@ -46,13 +46,19 @@ const formatResponse = (text: string) => {
 };
 
 function MessageBubble({ message }: MessageBubbleProps) {
-  const { sender, content } = message;
+  const { id, sender, content } = message;
   const isUser = sender === 'user';
-  const { sendMessage, setEditModalState, playTextToSpeech } = useChat();
+  const { sendMessage, setEditModalState, playTextToSpeech, translateMessage } = useChat();
 
   const handleSuggestionClick = (suggestion: string) => {
     sendMessage(suggestion);
   };
+  
+  const handleTranslateClick = () => {
+    if(content.text) {
+        translateMessage(id, content.text);
+    }
+  }
 
   return (
     <div className={cn('flex items-start gap-3', isUser && 'justify-end')}>
@@ -93,17 +99,28 @@ function MessageBubble({ message }: MessageBubbleProps) {
              </div>
           )}
 
-          {!isUser && content.text && !content.isSummary && (
-            <Button
-                variant="ghost"
-                size="icon"
-                className="absolute -bottom-3 -right-3 h-8 w-8 rounded-full opacity-0 group-hover:opacity-100 transition-opacity bg-accent hover:bg-accent/80"
-                onClick={() => playTextToSpeech(content.text!)}
-            >
-                <Volume2 className="h-5 w-5 text-accent-foreground" />
-            </Button>
-          )}
-
+          <div className="absolute -bottom-3 -right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+            {content.text && !content.isSummary && (
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 rounded-full bg-accent hover:bg-accent/80"
+                    onClick={() => playTextToSpeech(content.text!)}
+                >
+                    <Volume2 className="h-5 w-5 text-accent-foreground" />
+                </Button>
+            )}
+            {content.text && (
+                <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-8 w-8 rounded-full bg-secondary hover:bg-secondary/80"
+                    onClick={handleTranslateClick}
+                >
+                    <Languages className="h-5 w-5 text-secondary-foreground" />
+                </Button>
+            )}
+          </div>
         </div>
         
         {!isUser && (content.suggestions?.length || content.originalUserImage) && (
