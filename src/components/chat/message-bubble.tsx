@@ -123,7 +123,7 @@ function MessageBubble({ message }: MessageBubbleProps) {
                 <Button
                     variant="ghost"
                     size="icon"
-                    className="h-8 w-8 rounded-full bg-accent hover:bg-accent/80"
+                    className="h-8 w-8 rounded-full bg-accent hover:bg-accent/80 transition-all duration-300 hover:shadow-golden"
                     onClick={() => playTextToSpeech(content.text!)}
                 >
                     <Volume2 className="h-5 w-5 text-accent-foreground" />
