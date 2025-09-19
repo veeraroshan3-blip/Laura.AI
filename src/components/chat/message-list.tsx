@@ -25,16 +25,14 @@ export default function MessageList() {
   if (!conversation || conversation.length === 0) {
     return (
         <div className="flex-grow flex flex-col items-center justify-center text-center">
-            <div className="w-24 h-24 relative mb-4">
-              <div className="absolute inset-0 bg-primary rounded-full opacity-20 animate-pulse"></div>
-              <div className="absolute inset-2 bg-primary rounded-full opacity-30 animate-pulse delay-200"></div>
-              <div className="absolute inset-4 flex items-center justify-center bg-primary text-primary-foreground rounded-full text-4xl font-bold"
+             <div className="relative mb-4 animate-pulse" style={{ animationDuration: '3s' }}>
+              <h1 className="font-headline text-7xl md:text-8xl text-primary opacity-20"
                 style={{
-                    textShadow: '0 0 5px hsl(var(--primary-foreground)), 0 0 10px hsl(var(--primary-foreground))'
+                  textShadow: '0 0 10px hsl(var(--primary) / 0.5), 0 0 20px hsl(var(--primary) / 0.3)'
                 }}
               >
-                L
-              </div>
+                LAURA
+              </h1>
             </div>
             <h2 className="text-2xl font-bold text-foreground">How can I help you today?</h2>
         </div>
