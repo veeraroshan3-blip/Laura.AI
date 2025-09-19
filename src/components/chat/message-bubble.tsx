@@ -93,10 +93,10 @@ function MessageBubble({ message }: MessageBubbleProps) {
       <div className="flex flex-col gap-2 max-w-sm md:max-w-md lg:max-w-lg">
         <div
           className={cn(
-            'group relative rounded-xl p-3 text-sm shadow-lg backdrop-blur-sm border border-white/10',
+            'group relative rounded-xl p-3 text-sm shadow-lg backdrop-blur-sm border',
             isUser
-              ? 'bg-primary/80 text-primary-foreground'
-              : 'bg-card'
+              ? 'bg-primary/80 text-primary-foreground border-primary/50'
+              : 'bg-card glowing-border'
           )}
         >
           {content.text && (

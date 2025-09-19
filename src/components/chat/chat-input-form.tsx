@@ -88,7 +88,7 @@ export default function ChatInputForm() {
       )}
 
       <div className="relative flex items-end gap-2">
-        <div className="absolute inset-0 bg-black/30 rounded-lg backdrop-blur-sm border border-white/10 z-0"></div>
+        <div className="glowing-border absolute inset-0 bg-black/30 rounded-lg backdrop-blur-sm border z-0"></div>
         <div className="relative z-10 flex items-end gap-2 w-full">
             <Button
               type="button"
