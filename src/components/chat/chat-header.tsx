@@ -25,7 +25,9 @@ export default function ChatHeader({
       </Button>
       <div className="lg:hidden w-8"></div> {/* Spacer for mobile */}
 
-      <h1 className="text-4xl font-extrabold text-foreground">LAURA</h1>
+      <h1 className="text-4xl font-extrabold text-foreground text-center" style={{
+          textShadow: '0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary))'
+      }}>LAURA</h1>
 
       <Button
         variant="ghost"

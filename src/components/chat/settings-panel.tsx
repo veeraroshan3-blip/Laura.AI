@@ -38,7 +38,7 @@ function SettingsContent() {
   };
 
   return (
-    <div className="p-4 flex flex-col h-full bg-background border-l border-border/50">
+    <div className="p-4 flex flex-col h-full bg-transparent">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-bold">Settings</h2>
       </div>
@@ -76,7 +76,7 @@ export default function SettingsPanel({
     (SettingsPanel as any).props = { isSheet, onOpenChange };
     return (
       <Sheet open={isOpen} onOpenChange={onOpenChange}>
-        <SheetContent side="right" className="p-0 w-72 sm:w-80">
+        <SheetContent side="right" className="p-0 w-72 sm:w-80 bg-black/40 backdrop-blur-lg border-l-white/20">
           <SettingsContent />
         </SheetContent>
       </Sheet>

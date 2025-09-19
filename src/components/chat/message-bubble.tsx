@@ -68,10 +68,10 @@ function MessageBubble({ message }: MessageBubbleProps) {
       <div className="flex flex-col gap-2 max-w-sm md:max-w-md lg:max-w-lg">
         <div
           className={cn(
-            'group relative rounded-xl p-3 text-sm shadow-sm',
+            'group relative rounded-xl p-3 text-sm shadow-lg backdrop-blur-sm border border-white/10',
             isUser
-              ? 'bg-primary text-primary-foreground'
-              : 'bg-card text-card-foreground'
+              ? 'bg-primary/80 text-primary-foreground'
+              : 'bg-card'
           )}
         >
           {content.text && (
@@ -113,10 +113,10 @@ function MessageBubble({ message }: MessageBubbleProps) {
                         key={index}
                         size="sm"
                         variant="outline"
-                        className="rounded-full text-xs"
+                        className="rounded-full text-xs bg-black/20 border-white/20 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:border-golden hover:shadow-golden"
                         onClick={() => handleSuggestionClick(suggestion)}
                     >
-                        <Sparkles className="h-3 w-3 mr-1.5"/>
+                        <Sparkles className="h-3 w-3 mr-1.5 text-golden"/>
                         {suggestion}
                     </Button>
                 ))}

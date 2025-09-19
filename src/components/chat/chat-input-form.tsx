@@ -38,45 +38,48 @@ export default function ChatInputForm() {
   return (
     <form onSubmit={handleSubmit} className="w-full space-y-2">
       {file && <FilePreview file={file} onRemove={handleRemoveFile} />}
-      <div className="flex items-end gap-2">
-        <Button
-          type="button"
-          variant="ghost"
-          size="icon"
-          className="shrink-0"
-          onClick={() => fileInputRef.current?.click()}
-        >
-          <Paperclip className="h-5 w-5" />
-          <span className="sr-only">Attach file</span>
-        </Button>
-        <input
-          type="file"
-          ref={fileInputRef}
-          className="hidden"
-          accept="image/*"
-          onChange={handleFileChange}
-        />
-        <div className="flex-grow flex items-end">
-          <Textarea
-            placeholder="Ask LAURA a question..."
-            value={text}
-            onChange={(e) => setText(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                handleSubmit(e);
-              }
-            }}
-            rows={1}
-            className="flex-grow resize-none max-h-36 rounded-r-none"
-          />
-          <Button
-            type="submit"
-            className="rounded-l-none"
-            disabled={isTyping || (!text.trim() && !file)}
-          >
-            Send
-          </Button>
+      <div className="relative flex items-end gap-2">
+        <div className="absolute inset-0 bg-black/30 rounded-lg backdrop-blur-sm border border-white/10 z-0"></div>
+        <div className="relative z-10 flex items-end gap-2 w-full">
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="shrink-0"
+              onClick={() => fileInputRef.current?.click()}
+            >
+              <Paperclip className="h-5 w-5" />
+              <span className="sr-only">Attach file</span>
+            </Button>
+            <input
+              type="file"
+              ref={fileInputRef}
+              className="hidden"
+              accept="image/*"
+              onChange={handleFileChange}
+            />
+            <div className="flex-grow flex items-end">
+              <Textarea
+                placeholder="Ask LAURA a question..."
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    handleSubmit(e);
+                  }
+                }}
+                rows={1}
+                className="flex-grow resize-none max-h-36 rounded-r-none bg-transparent border-0 focus-visible:ring-0 focus-visible:ring-offset-0"
+              />
+              <Button
+                type="submit"
+                className="rounded-l-none"
+                disabled={isTyping || (!text.trim() && !file)}
+              >
+                Send
+              </Button>
+            </div>
         </div>
       </div>
     </form>

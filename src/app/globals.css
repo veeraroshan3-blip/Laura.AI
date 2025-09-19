@@ -4,48 +4,50 @@
 
 @layer base {
   :root {
-    --background: 222 16% 20%;
+    --background: 220 40% 5%; /* Deep space blue/black */
     --foreground: 210 40% 98%;
-    --card: 222 16% 24%;
+    --card: 220 30% 15% / 0.8; /* Semi-transparent dark blue */
     --card-foreground: 210 40% 98%;
-    --popover: 222 16% 20%;
+    --popover: 220 40% 8%;
     --popover-foreground: 210 40% 98%;
-    --primary: 182 100% 74%;
-    --primary-foreground: 220 13% 10%;
-    --secondary: 222 16% 28%;
+    --primary: 210 100% 60%; /* A brighter blue for primary actions */
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 30% 20%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 222 16% 28%;
+    --muted: 220 30% 20%;
     --muted-foreground: 215 20% 65%;
     --accent: 262 52% 48%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
-    --border: 222 16% 32%;
-    --input: 222 16% 28%;
-    --ring: 182 100% 74%;
+    --border: 220 30% 30%;
+    --input: 220 30% 18%;
+    --ring: 210 100% 60%;
     --radius: 0.5rem;
+    --golden: 45 100% 50%; /* Golden color for suggestion icon */
   }
 
   .dark {
-    --background: 222 16% 20%;
+    --background: 220 40% 5%;
     --foreground: 210 40% 98%;
-    --card: 222 16% 24%;
+    --card: 220 30% 15% / 0.8;
     --card-foreground: 210 40% 98%;
-    --popover: 222 16% 20%;
+    --popover: 220 40% 8%;
     --popover-foreground: 210 40% 98%;
-    --primary: 182 100% 74%;
-    --primary-foreground: 220 13% 10%;
-    --secondary: 222 16% 28%;
+    --primary: 210 100% 60%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 220 30% 20%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 222 16% 28%;
+    --muted: 220 30% 20%;
     --muted-foreground: 215 20% 65%;
     --accent: 262 52% 48%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 63% 31%;
     --destructive-foreground: 210 40% 98%;
-    --border: 222 16% 32%;
-    --input: 222 16% 28%;
-    --ring: 182 100% 74%;
+    --border: 220 30% 30%;
+    --input: 220 30% 18%;
+    --ring: 210 100% 60%;
+    --golden: 45 100% 50%;
   }
 }
 
@@ -55,6 +57,13 @@
   }
   body {
     @apply bg-background text-foreground;
+    background-image: radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+                      radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px),
+                      radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 40px),
+                      radial-gradient(rgba(255,255,255,.4), rgba(255,255,255,.1) 2px, transparent 30px);
+    background-size: 550px 550px, 350px 350px, 250px 250px, 150px 150px;
+    background-position: 0 0, 40px 60px, 130px 270px, 70px 100px;
+    background-color: hsl(var(--background));
   }
 }
 
@@ -102,4 +111,10 @@
     transform: scale(1);
     opacity: 1;
   }
+}
+
+@keyframes glitter {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }

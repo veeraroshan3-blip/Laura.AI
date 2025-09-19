@@ -38,7 +38,7 @@ function HistoryContent() {
   const sortedChatIds = Object.keys(displayedConversations).sort((a, b) => parseInt(b.split('_')[1]) - parseInt(a.split('_')[1]));
 
   return (
-    <div className="p-4 flex flex-col h-full bg-background border-r border-border/50">
+    <div className="p-4 flex flex-col h-full bg-transparent">
       <div className="flex justify-between items-center mb-4">
         <h2 className="text-xl font-bold">History</h2>
       </div>
@@ -92,7 +92,7 @@ export default function HistorySidebar({
   if (isSheet) {
     return (
       <Sheet open={isOpen} onOpenChange={onOpenChange}>
-        <SheetContent side="left" className="p-0 w-72 sm:w-80">
+        <SheetContent side="left" className="p-0 w-72 sm:w-80 bg-black/40 backdrop-blur-lg border-r-white/20">
           <HistoryContent />
         </SheetContent>
       </Sheet>

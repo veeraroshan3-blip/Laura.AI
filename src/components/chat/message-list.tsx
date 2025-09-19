@@ -26,9 +26,13 @@ export default function MessageList() {
     return (
         <div className="flex-grow flex flex-col items-center justify-center text-center">
             <div className="w-24 h-24 relative mb-4">
-              <div className="absolute inset-0 bg-primary rounded-full opacity-20"></div>
-              <div className="absolute inset-2 bg-primary rounded-full opacity-30"></div>
-              <div className="absolute inset-4 flex items-center justify-center bg-primary text-primary-foreground rounded-full text-4xl font-bold">
+              <div className="absolute inset-0 bg-primary rounded-full opacity-20 animate-pulse"></div>
+              <div className="absolute inset-2 bg-primary rounded-full opacity-30 animate-pulse delay-200"></div>
+              <div className="absolute inset-4 flex items-center justify-center bg-primary text-primary-foreground rounded-full text-4xl font-bold"
+                style={{
+                    textShadow: '0 0 5px hsl(var(--primary-foreground)), 0 0 10px hsl(var(--primary-foreground))'
+                }}
+              >
                 L
               </div>
             </div>
@@ -38,7 +42,7 @@ export default function MessageList() {
   }
 
   return (
-    <ScrollArea className="flex-grow mb-4 border rounded-xl bg-muted/20" ref={scrollAreaRef}>
+    <ScrollArea className="flex-grow mb-4" ref={scrollAreaRef}>
       <div className="p-4 space-y-6">
         {conversation.map((message) => (
           <MessageBubble key={message.id} message={message} />
