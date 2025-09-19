@@ -9,6 +9,7 @@ import FilePreview from './file-preview';
 import { handleTranslation } from '@/lib/actions';
 import { useDebounce } from '@/hooks/use-debounce';
 import { cn } from '@/lib/utils';
+import { useToast } from '@/hooks/use-toast';
 
 // SpeechRecognition setup
 const SpeechRecognition =
@@ -27,6 +28,7 @@ export default function ChatInputForm() {
   const [isListening, setIsListening] = useState(false);
   const recognitionRef = useRef<any | null>(null);
   const [isSpeechSupported, setIsSpeechSupported] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     setIsSpeechSupported(!!SpeechRecognition);
@@ -51,11 +53,22 @@ export default function ChatInputForm() {
 
     recognition.onerror = (event: any) => {
       console.error('Speech recognition error', event.error);
+      let errorMessage = 'An unknown speech recognition error occurred.';
+      if (event.error === 'network') {
+        errorMessage = 'Network error. Please check your internet connection.';
+      } else if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        errorMessage = 'Microphone access denied. Please allow microphone permissions in your browser settings.';
+      }
+      toast({
+        variant: 'destructive',
+        title: 'Speech Recognition Failed',
+        description: errorMessage,
+      });
       setIsListening(false);
     };
     
     recognitionRef.current = recognition;
-  }, []);
+  }, [toast]);
 
   const showTranslation = useMemo(() => {
     return sourceLanguage !== targetLanguage;
@@ -91,6 +104,14 @@ export default function ChatInputForm() {
   };
   
   const handleListen = () => {
+    if (!isSpeechSupported) {
+      toast({
+        variant: 'destructive',
+        title: 'Speech Recognition Not Supported',
+        description: 'Your browser does not support the Web Speech API.',
+      });
+      return;
+    }
     if (isListening) {
       recognitionRef.current?.stop();
       if(text.trim()) {
@@ -98,7 +119,17 @@ export default function ChatInputForm() {
       }
     } else {
       setText('');
-      recognitionRef.current?.start();
+      try {
+        recognitionRef.current?.start();
+      } catch (e: any) {
+        toast({
+            variant: 'destructive',
+            title: 'Could not start listening',
+            description: e.message,
+        });
+        setIsListening(false);
+        return;
+      }
     }
     setIsListening(!isListening);
   }
