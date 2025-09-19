@@ -214,10 +214,10 @@ export default function ChatInputForm() {
                         type="button"
                         variant="ghost"
                         size="icon"
-                        className={cn("h-10 w-10 rounded-l-none", isListening ? 'text-destructive' : 'text-primary')}
+                        className={cn("h-10 w-10 rounded-l-none", isListening ? 'text-destructive animate-pulse' : 'text-primary')}
                         onClick={handleListen}
                     >
-                        {isListening ? <MicOff className="h-6 w-6"/> : <Mic className="h-6 w-6" />}
+                        {isListening ? <Mic className="h-6 w-6"/> : <Mic className="h-6 w-6" />}
                         <span className="sr-only">{isListening ? 'Stop listening' : 'Start listening'}</span>
                     </Button>
                 )}
