@@ -43,15 +43,15 @@ function HistoryContent() {
         <h2 className="text-xl font-bold">History</h2>
       </div>
       <Button onClick={handleNewChat} className="mb-4">
-        <Plus className="mr-2 h-4 w-4" />
+        <Plus className="mr-2 h-5 w-5" />
         New Chat
       </Button>
       <div className="relative mb-4">
-        <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+        <Search className="absolute left-2.5 top-2.5 h-5 w-5 text-muted-foreground" />
         <Input
           type="search"
           placeholder="Search history..."
-          className="pl-8"
+          className="pl-9"
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
         />

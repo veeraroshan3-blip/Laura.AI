@@ -97,10 +97,10 @@ function MessageBubble({ message }: MessageBubbleProps) {
             <Button
                 variant="ghost"
                 size="icon"
-                className="absolute -bottom-3 -right-3 h-7 w-7 rounded-full opacity-0 group-hover:opacity-100 transition-opacity bg-accent hover:bg-accent/80"
+                className="absolute -bottom-3 -right-3 h-8 w-8 rounded-full opacity-0 group-hover:opacity-100 transition-opacity bg-accent hover:bg-accent/80"
                 onClick={() => playTextToSpeech(content.text!)}
             >
-                <Volume2 className="h-4 w-4 text-accent-foreground" />
+                <Volume2 className="h-5 w-5 text-accent-foreground" />
             </Button>
           )}
 
@@ -116,7 +116,7 @@ function MessageBubble({ message }: MessageBubbleProps) {
                         className="rounded-full text-xs bg-black/20 border-white/20 hover:bg-white/10 backdrop-blur-sm transition-all duration-300 hover:border-golden hover:shadow-golden"
                         onClick={() => handleSuggestionClick(suggestion)}
                     >
-                        <Sparkles className="h-3 w-3 mr-1.5 text-golden"/>
+                        <Sparkles className="h-4 w-4 mr-1.5 text-golden"/>
                         {suggestion}
                     </Button>
                 ))}
@@ -127,7 +127,7 @@ function MessageBubble({ message }: MessageBubbleProps) {
                         className="rounded-full text-xs bg-accent/20 border-accent/50 hover:bg-accent/30"
                         onClick={() => setEditModalState({ isOpen: true, imageDataUrl: content.originalUserImage!.dataUrl })}
                     >
-                        <Wand2 className="h-3 w-3 mr-1.5"/>
+                        <Wand2 className="h-4 w-4 mr-1.5"/>
                         Edit this Image
                     </Button>
                 )}

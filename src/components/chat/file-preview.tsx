@@ -40,7 +40,7 @@ function FilePreview({ file, onRemove }: FilePreviewProps) {
         className="h-6 w-6 rounded-full"
         onClick={onRemove}
       >
-        <X className="h-4 w-4 text-muted-foreground" />
+        <X className="h-5 w-5 text-muted-foreground" />
         <span className="sr-only">Remove file</span>
       </Button>
     </div>

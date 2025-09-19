@@ -33,7 +33,7 @@ export default function ChatPanel({
                 size="sm"
                 className="bg-primary/90 hover:bg-primary"
             >
-                <Sparkles className="mr-2 h-4 w-4" />
+                <Sparkles className="mr-2 h-5 w-5" />
                 Summarize Conversation
             </Button>
         </div>

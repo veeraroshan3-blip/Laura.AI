@@ -46,7 +46,7 @@ function SettingsContent() {
       <AlertDialog>
         <AlertDialogTrigger asChild>
           <Button variant="destructive">
-            <Trash2 className="mr-2 h-4 w-4" />
+            <Trash2 className="mr-2 h-5 w-5" />
             Clear All Chats
           </Button>
         </AlertDialogTrigger>

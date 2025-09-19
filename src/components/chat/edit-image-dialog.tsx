@@ -69,7 +69,7 @@ export default function EditImageDialog() {
             Cancel
           </Button>
           <Button type="submit" onClick={handleSubmit} disabled={!prompt || isTyping}>
-            <Sparkles className="mr-2 h-4 w-4" />
+            <Sparkles className="mr-2 h-5 w-5" />
             Generate
           </Button>
         </DialogFooter>

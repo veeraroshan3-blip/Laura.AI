@@ -48,7 +48,7 @@ export default function ChatInputForm() {
               className="shrink-0"
               onClick={() => fileInputRef.current?.click()}
             >
-              <Paperclip className="h-5 w-5" />
+              <Paperclip className="h-6 w-6" />
               <span className="sr-only">Attach file</span>
             </Button>
             <input

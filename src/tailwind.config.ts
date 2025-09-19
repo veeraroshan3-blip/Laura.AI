@@ -20,7 +20,7 @@ const config = {
     extend: {
       fontFamily: {
         body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        headline: ['"Major Mono Display"', 'monospace'],
         code: ['"Source Code Pro"', 'monospace'],
       },
       colors: {
