@@ -1,17 +1,41 @@
 'use client';
 
-import { useState, useRef, ChangeEvent, FormEvent } from 'react';
-import { Paperclip } from 'lucide-react';
+import { useState, useRef, ChangeEvent, FormEvent, useEffect, useMemo } from 'react';
+import { Paperclip, Send, Languages } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { useChat } from '@/hooks/use-chat';
 import FilePreview from './file-preview';
+import { handleTranslation } from '@/lib/actions';
+import { useDebounce } from '@/hooks/use-debounce';
 
 export default function ChatInputForm() {
-  const { sendMessage, isTyping } = useChat();
+  const { sendMessage, isTyping, targetLanguage, sourceLanguage } = useChat();
   const [text, setText] = useState('');
+  const [translatedText, setTranslatedText] = useState('');
+  const [isTranslating, setIsTranslating] = useState(false);
   const [file, setFile] = useState<File | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const debouncedText = useDebounce(text, 500);
+
+  const showTranslation = useMemo(() => {
+    return sourceLanguage !== targetLanguage;
+  }, [sourceLanguage, targetLanguage]);
+
+  useEffect(() => {
+    if (debouncedText && showTranslation) {
+      setIsTranslating(true);
+      handleTranslation({ text: debouncedText, targetLanguage })
+        .then(setTranslatedText)
+        .catch(err => {
+            console.error("Live translation failed:", err)
+            setTranslatedText("Translation failed");
+        })
+        .finally(() => setIsTranslating(false));
+    } else {
+      setTranslatedText('');
+    }
+  }, [debouncedText, targetLanguage, showTranslation]);
 
   const handleFileChange = (event: ChangeEvent<HTMLInputElement>) => {
     const selectedFile = event.target.files?.[0];
@@ -27,17 +51,41 @@ export default function ChatInputForm() {
     }
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = (event: FormEvent, sendTranslated = false) => {
     event.preventDefault();
-    if (isTyping || (!text.trim() && !file)) return;
-    sendMessage(text, file ?? undefined);
+    const messageToSend = sendTranslated ? translatedText : text;
+    if (isTyping || (!messageToSend.trim() && !file)) return;
+    
+    sendMessage(messageToSend, file ?? undefined);
     setText('');
+    setTranslatedText('');
     handleRemoveFile();
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full space-y-2">
+    <form onSubmit={(e) => handleSubmit(e, false)} className="w-full space-y-2">
       {file && <FilePreview file={file} onRemove={handleRemoveFile} />}
+      
+      {showTranslation && text && (
+        <div className="relative p-3 bg-black/20 border border-white/10 rounded-lg text-sm">
+            <div className="absolute top-2 right-2 flex items-center gap-2">
+                <span className="text-xs text-muted-foreground">{isTranslating ? 'Translating...' : `To ${targetLanguage}`}</span>
+                <Button
+                    type="button"
+                    size="icon"
+                    variant="ghost"
+                    className="h-8 w-8 text-primary hover:bg-primary/20 hover:text-primary"
+                    disabled={isTranslating || !translatedText}
+                    onClick={(e) => handleSubmit(e, true)}
+                >
+                    <Send className="h-5 w-5" />
+                    <span className="sr-only">Send Translated Text</span>
+                </Button>
+            </div>
+            <p className="pr-24">{translatedText || '...'}</p>
+        </div>
+      )}
+
       <div className="relative flex items-end gap-2">
         <div className="absolute inset-0 bg-black/30 rounded-lg backdrop-blur-sm border border-white/10 z-0"></div>
         <div className="relative z-10 flex items-end gap-2 w-full">
@@ -65,8 +113,7 @@ export default function ChatInputForm() {
                 onChange={(e) => setText(e.target.value)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    handleSubmit(e);
+                    handleSubmit(e, false);
                   }
                 }}
                 rows={1}

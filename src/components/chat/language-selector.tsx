@@ -28,10 +28,6 @@ export default function LanguageSelector() {
   const { toast } = useToast();
 
   const handleSourceChange = (lang: string) => {
-    if (lang === targetLanguage) {
-      // Swap languages if selecting the same as target
-      setTargetLanguage(sourceLanguage);
-    }
     setSourceLanguage(lang);
     toast({
       title: 'Source Language Updated',
@@ -40,14 +36,10 @@ export default function LanguageSelector() {
   };
 
   const handleTargetChange = (lang: string) => {
-    if (lang === sourceLanguage) {
-      // Swap languages if selecting the same as source
-      setSourceLanguage(targetLanguage);
-    }
     setTargetLanguage(lang);
     toast({
       title: 'Target Language Updated',
-      description: `Set to ${lang}.`,
+      description: `Set to ${lang}. LAURA will now respond in ${lang}.`,
     });
   };
 
@@ -60,13 +52,13 @@ export default function LanguageSelector() {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        <DropdownMenuLabel>Translate</DropdownMenuLabel>
+        <DropdownMenuLabel>Live Translation</DropdownMenuLabel>
         <div className="flex items-center justify-around p-2">
           <DropdownMenuSub>
             <DropdownMenuSubTrigger>{sourceLanguage}</DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
-                <DropdownMenuLabel>From</DropdownMenuLabel>
+                <DropdownMenuLabel>From (Your Input)</DropdownMenuLabel>
                 {LANGUAGES.map(lang => (
                   <DropdownMenuItem
                     key={`src-${lang}`}
@@ -85,7 +77,7 @@ export default function LanguageSelector() {
             <DropdownMenuSubTrigger>{targetLanguage}</DropdownMenuSubTrigger>
             <DropdownMenuPortal>
               <DropdownMenuSubContent>
-                <DropdownMenuLabel>To</DropdownMenuLabel>
+                <DropdownMenuLabel>To (LAURA's Response)</DropdownMenuLabel>
                 {LANGUAGES.map(lang => (
                   <DropdownMenuItem
                     key={`tgt-${lang}`}

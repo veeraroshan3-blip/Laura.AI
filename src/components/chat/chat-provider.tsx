@@ -47,7 +47,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     imageDataUrl: null as string | null,
   });
   const [sourceLanguage, setSourceLanguage] = useState<string>('English');
-  const [targetLanguage, setTargetLanguage] = useState<string>('Telugu');
+  const [targetLanguage, setTargetLanguage] = useState<string>('English');
   const { toast } = useToast();
 
   const saveToLocalStorage = (
@@ -166,6 +166,13 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         if (fileData) {
             originalUserImage = fileData;
         }
+      }
+
+      if (aiResponseText && sourceLanguage !== targetLanguage) {
+        aiResponseText = await handleTranslation({
+          text: aiResponseText,
+          targetLanguage: targetLanguage,
+        });
       }
 
       const aiMessageId = `msg_${Date.now() + 1}`;
