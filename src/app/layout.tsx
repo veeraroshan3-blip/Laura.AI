@@ -26,10 +26,6 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&display=swap"
           rel="stylesheet"
         />
-        <link 
-          href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" 
-          rel="stylesheet"
-        />
       </head>
       <body className={cn('font-body antialiased')}>
         {children}

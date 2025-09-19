@@ -18,24 +18,22 @@ export default function ChatHeader({
         <Button
           variant="ghost"
           size="icon"
-          className="lg:hidden"
+          className="lg:hidden h-12 w-12"
           onClick={onHistoryToggle}
         >
-          <Menu className="h-7 w-7" />
+          <Menu className="h-8 w-8" />
           <span className="sr-only">Open History</span>
         </Button>
-        <h1 className="text-5xl font-['Major_Mono_Display'] text-foreground" style={{
-            textShadow: '0 0 5px hsl(var(--primary)), 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary))'
-        }}>LAURA</h1>
+        <h1 className="text-2xl font-bold text-foreground">LAURA</h1>
       </div>
 
       <Button
         variant="ghost"
         size="icon"
-        className="lg:hidden h-12 w-12"
+        className="h-12 w-12"
         onClick={onSettingsToggle}
       >
-        <Settings className="h-7 w-7" />
+        <Settings className="h-8 w-8" />
         <span className="sr-only">Open Settings</span>
       </Button>
     </div>

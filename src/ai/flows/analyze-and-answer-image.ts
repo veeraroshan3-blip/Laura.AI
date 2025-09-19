@@ -45,6 +45,18 @@ const prompt = ai.definePrompt({
 
   You must answer the question to the best of your ability, using only the information present in the image.
 
+  When describing an image, format your response in a structured and organized way. Use headings, subheadings, and bullet points with icons/symbols to make the information clear and attractive.
+
+  For example:
+  **🖼️ Image Overview**
+  *   **Main Subject:** A detailed description.
+  *   **Background:** What's happening in the background.
+
+  **🎨 Color & Style**
+  *   **Dominant Colors:** List the main colors.
+  *   **Artistic Style:** e.g., Photorealistic, Cartoon, Watercolor.
+
+
   Here is the question: {{{question}}}
 
   Here is the image: {{media url=photoDataUri}}
