@@ -26,12 +26,31 @@ const formatResponse = (text: string) => {
   let inList = false;
 
   lines.forEach(line => {
-    if (line.trim().startsWith('* ')) {
+    const trimmedLine = line.trim();
+    // Handle headings (e.g., **🖼️ Image Overview**)
+    if (trimmedLine.startsWith('**') && trimmedLine.endsWith('**')) {
+        if (inList) {
+            html += '</ul>';
+            inList = false;
+        }
+        html += `<h3 class="font-semibold text-base mt-3 mb-1.5">${trimmedLine.substring(2, trimmedLine.length - 2)}</h3>`;
+    }
+    // Handle subheadings (e.g., *   **Main Subject:**)
+    else if (trimmedLine.startsWith('*   **') && trimmedLine.includes(':**')) {
+        if (inList) {
+            html += '</ul>';
+            inList = false;
+        }
+        const content = trimmedLine.substring(3).replace(/\*\*/g, '');
+        html += `<p class="font-medium">${content}</p>`;
+    }
+    // Handle bullet points
+    else if (trimmedLine.startsWith('* ')) {
       if (!inList) {
-        html += '<ul class="space-y-1">';
+        html += '<ul class="space-y-1 pl-4">';
         inList = true;
       }
-      html += `<li class="flex items-start"><span class="mr-2 mt-1.5">&#8226;</span><span>${line.substring(2)}</span></li>`;
+      html += `<li class="flex items-start"><span class="mr-2 mt-1">&#8226;</span><span>${line.substring(2)}</span></li>`;
     } else {
       if (inList) {
         html += '</ul>';
