@@ -25,7 +25,11 @@ export default function ChatHeader({
           <Menu className="h-8 w-8" />
           <span className="sr-only">Open History</span>
         </Button>
-        <h1 className="text-2xl font-bold text-foreground" style={{ fontFamily: 'sans-serif' }}>LAURA</h1>
+        <div className="flex items-center justify-center w-10 h-10 rounded-lg bg-primary/20 border border-primary/50 shadow-lg">
+            <span className="text-2xl font-bold text-primary" style={{ fontFamily: 'sans-serif' }}>
+                L
+            </span>
+        </div>
       </div>
 
       <div className="flex items-center gap-2">
