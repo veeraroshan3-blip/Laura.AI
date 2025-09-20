@@ -3,7 +3,7 @@ import { ChatProvider } from '@/components/chat/chat-provider';
 
 export default function Home() {
   return (
-    <main className="flex h-[100dvh] flex-col items-center">
+    <main className="flex h-[100dvh] flex-col items-center justify-center">
       <ChatProvider>
         <ChatLayout />
       </ChatProvider>

@@ -5,7 +5,6 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import MessageBubble from './message-bubble';
 import TypingIndicator from './typing-indicator';
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
 
 export default function MessageList() {
   const { allConversations, currentChatId, isTyping } = useChat();
@@ -22,7 +21,7 @@ export default function MessageList() {
     }
   }, [conversation, isTyping]);
 
-  if (!conversation || conversation.length === 0) {
+  if (!conversation || conversation.length <= 1) {
     return (
         <div className="flex-grow flex flex-col items-center justify-center text-center">
              <div className="relative mb-4 animate-pulse" style={{ animationDuration: '3s' }}>
