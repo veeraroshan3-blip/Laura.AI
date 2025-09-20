@@ -46,7 +46,6 @@ export interface ChatActions {
   searchHistory: (query: string) => AllConversations;
   setEditModalState: (state: { isOpen: boolean; imageDataUrl: string | null }) => void;
   handleImageEdit: (prompt: string) => Promise<void>;
-  playTextToSpeech: (text: string) => Promise<void>;
   setSourceLanguage: (language: string) => void;
   setTargetLanguage: (language: string) => void;
   translateMessage: (messageId: string, text: string) => Promise<void>;

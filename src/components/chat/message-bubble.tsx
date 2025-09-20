@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { useChat } from '@/hooks/use-chat';
 import type { Message } from '@/lib/types';
 import { cn } from '@/lib/utils';
-import { Languages, Sparkles, Volume2, Wand2 } from 'lucide-react';
+import { Languages, Sparkles, Wand2 } from 'lucide-react';
 import { memo } from 'react';
 
 interface MessageBubbleProps {
@@ -67,7 +67,7 @@ const formatResponse = (text: string) => {
 function MessageBubble({ message }: MessageBubbleProps) {
   const { id, sender, content } = message;
   const isUser = sender === 'user';
-  const { sendMessage, setEditModalState, playTextToSpeech, translateMessage } = useChat();
+  const { sendMessage, setEditModalState, translateMessage } = useChat();
 
   const handleSuggestionClick = (suggestion: string) => {
     sendMessage(suggestion);
@@ -119,16 +119,6 @@ function MessageBubble({ message }: MessageBubbleProps) {
           )}
 
           <div className="absolute -bottom-3 -right-3 flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-            {content.text && !content.isSummary && (
-                <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 rounded-full bg-accent hover:bg-accent/80 transition-all duration-300 hover:shadow-golden"
-                    onClick={() => playTextToSpeech(content.text!)}
-                >
-                    <Volume2 className="h-5 w-5 text-accent-foreground" />
-                </Button>
-            )}
             {content.text && (
                 <Button
                     variant="ghost"

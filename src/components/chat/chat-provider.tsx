@@ -21,7 +21,6 @@ import {
   handleQuery,
   handleSummarize,
   handleTranslation,
-  textToSpeech,
 } from '@/lib/actions';
 import { fileToDataURL } from '@/lib/file-utils';
 import { useToast } from '@/hooks/use-toast';
@@ -298,21 +297,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     }
   }
 
-  const playTextToSpeech = async (text: string) => {
-    try {
-        const audioDataUri = await textToSpeech(text);
-        const audio = new Audio(audioDataUri);
-        audio.play();
-    } catch(error) {
-        console.error('Failed to play audio:', error);
-        toast({
-            variant: 'destructive',
-            title: 'Text-to-Speech Failed',
-            description: 'Could not generate audio for this message.',
-        });
-    }
-  };
-
   const translateMessage = async (messageId: string, text: string) => {
     if (!currentChatId) return;
 
@@ -371,7 +355,6 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     searchHistory,
     setEditModalState,
     handleImageEdit,
-    playTextToSpeech,
     setSourceLanguage,
     setTargetLanguage,
     translateMessage,

@@ -8,7 +8,6 @@ import {
   summarizeConversation,
   SummarizeConversationInput,
 } from '@/ai/flows/summarize-conversation';
-import { textToSpeech as textToSpeechFlow } from '@/ai/flows/text-to-speech';
 import {
   analyzeAndAnswerImage,
   AnalyzeAndAnswerImageInput,
@@ -83,11 +82,6 @@ export async function getSuggestions(lastResponse: string): Promise<string[]> {
 export async function editImage(input: EditImageInput): Promise<string> {
     const { editedPhotoDataUri } = await editImageFlow(input);
     return editedPhotoDataUri;
-}
-
-export async function textToSpeech(text: string): Promise<string> {
-    const { media } = await textToSpeechFlow(text);
-    return media;
 }
 
 export async function handleTranslation(input: TranslateTextInput): Promise<string> {
