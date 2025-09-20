@@ -32,6 +32,16 @@ export default function ChatHeader({
         </div>
       </div>
 
+      <div className="absolute left-1/2 -translate-x-1/2">
+        <h1 className="font-headline text-3xl text-primary opacity-80"
+          style={{
+            textShadow: '0 0 8px hsl(var(--primary) / 0.4), 0 0 16px hsl(var(--primary) / 0.2)'
+          }}
+        >
+          LAURA
+        </h1>
+      </div>
+      
       <div className="flex items-center gap-2">
         <LanguageSelector />
         <Button
