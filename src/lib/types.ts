@@ -1,3 +1,5 @@
+import type { TranslateTextInput } from "@/ai/flows/translate-text";
+
 export interface FileData {
   name: string;
   type: string;
@@ -49,6 +51,7 @@ export interface ChatActions {
   setSourceLanguage: (language: string) => void;
   setTargetLanguage: (language: string) => void;
   translateMessage: (messageId: string, text: string) => Promise<void>;
+  handleTranslation: (input: TranslateTextInput) => Promise<string>;
 }
 
 export interface ChatContextType extends ChatState, ChatActions {}

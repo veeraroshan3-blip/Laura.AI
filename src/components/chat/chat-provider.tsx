@@ -20,7 +20,8 @@ import {
   handleImageGeneration,
   handleQuery,
   handleSummarize,
-  handleTranslation,
+  handleTranslation as translateTextAction,
+  TranslateTextInput,
 } from '@/lib/actions';
 import { fileToDataURL } from '@/lib/file-utils';
 import { useToast } from '@/hooks/use-toast';
@@ -168,7 +169,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
       }
 
       if (aiResponseText && sourceLanguage !== targetLanguage) {
-        aiResponseText = await handleTranslation({
+        aiResponseText = await translateTextAction({
           text: aiResponseText,
           targetLanguage: targetLanguage,
         });
@@ -296,6 +297,10 @@ export function ChatProvider({ children }: { children: ReactNode }) {
         setIsTyping(false);
     }
   }
+  
+  const handleTranslation = async (input: TranslateTextInput): Promise<string> => {
+    return await translateTextAction(input);
+  }
 
   const translateMessage = async (messageId: string, text: string) => {
     if (!currentChatId) return;
@@ -358,6 +363,7 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     setSourceLanguage,
     setTargetLanguage,
     translateMessage,
+    handleTranslation,
   };
 
   return <ChatContext.Provider value={value}>{children}</ChatContext.Provider>;
