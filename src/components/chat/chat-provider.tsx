@@ -55,12 +55,35 @@ export function ChatProvider({ children }: { children: ReactNode }) {
     chatId: string | null
   ) => {
     try {
-      localStorage.setItem('lauraAllConversations', JSON.stringify(conversations));
+      // Create a version of conversations with image data stripped out
+      const conversationsForStorage: AllConversations = {};
+      for (const id in conversations) {
+        conversationsForStorage[id] = conversations[id].map((message) => {
+          const newMessage = { ...message, content: { ...message.content } };
+          if (newMessage.content.file) {
+            newMessage.content.file = { ...newMessage.content.file, dataUrl: '' };
+          }
+          if (newMessage.content.imageUrl) {
+            newMessage.content.imageUrl = undefined;
+          }
+          if (newMessage.content.originalUserImage) {
+            newMessage.content.originalUserImage = { ...newMessage.content.originalUserImage, dataUrl: ''};
+          }
+          return newMessage;
+        });
+      }
+
+      localStorage.setItem('lauraAllConversations', JSON.stringify(conversationsForStorage));
       if (chatId) {
         localStorage.setItem('lauraCurrentChatId', chatId);
       }
     } catch (error) {
       console.error('Failed to save to localStorage:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Storage Error',
+        description: 'Could not save chat history. Storage might be full.',
+      });
     }
   };
 
